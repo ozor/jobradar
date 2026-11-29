@@ -57,9 +57,10 @@ The app is served on http://localhost:28080 (`NGINX_PORT` in `.env`); `GET /heal
 | Path | Purpose |
 | --- | --- |
 | `AGENTS.md` | Shared instructions for all coding agents |
-| `CLAUDE.md` | Claude Code specifics; imports `AGENTS.md` (from Module 1) |
+| `CLAUDE.md` | Claude Code specifics; imports `AGENTS.md`|
+| `.github/copilot-instructions.md` | Copilot: pointer to `AGENTS.md` plus key rules for code review |
 | `.claude/settings.json` | Claude Code permissions: allowed commands, denied secrets and `git push` |
-| `specs/` | Feature specifications, implementation plans, task lists (from Module 2) |
+| `specs/` | Feature specifications, implementation plans, task lists  |
 | `docs/adr/` | Architecture Decision Records |
 
 Every change goes through a pull request into `master`, and the CI job `check` must be green. Merging is always a human decision.
