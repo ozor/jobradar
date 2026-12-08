@@ -10,6 +10,7 @@ RabbitMQ via Symfony Messenger.
   seems to need that, stop and ask.
 - Open questions in `docs/architecture.md` are not decided. If a task depends
   on one, stop and ask instead of choosing.
+- Before changing a context, read its `src/<Context>/AGENTS.md` if any.
 
 ## Commands
 
@@ -59,13 +60,13 @@ Everything runs in Docker. Never use a local PHP binary, the Symfony CLI or
 - Time: inject `Psr\Clock\ClockInterface`. No argument-less
   `new \DateTimeImmutable()` in Domain or Application.
 - A value object checks its invariants in the constructor and throws.
-  Symfony Validator is for input at the UI boundary, never in Domain.
+  Symfony Validator (not installed) belongs at the UI boundary, not Domain.
 - Message handlers are idempotent: the same message delivered twice creates
   no duplicates and repeats no side effects (ADR 0003). Every handler has a
   redelivery test.
 - A message carries the vacancy ID plus only the fields its spec names.
-- Every network client (HTTP, database, Redis, AMQP, LLM) sets explicit
-  connect and read timeouts.
+- Every new network client (HTTP, LLM) sets explicit connect and read
+  timeouts. The DSNs in `.env` don't set them yet: known debt, don't copy.
 - Symfony: attributes for routes, commands, message handlers and listeners;
   autowiring first, then `#[Autowire]` or `#[Target]`; a YAML service
   definition is the last resort. Controllers are thin and call Application.
