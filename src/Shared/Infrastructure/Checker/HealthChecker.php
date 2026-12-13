@@ -21,7 +21,7 @@ readonly class HealthChecker
         $redis = $this->redisChecker->check();
         $rabbitmq = $this->rabbitMqChecker->check();
 
-        $status = in_array(HealthCheckDto::STATUS_FAIL, [$postgres, $redis, $rabbitmq], true)
+        $status = \in_array(HealthCheckDto::STATUS_FAIL, [$postgres, $redis, $rabbitmq], true)
             ? HealthCheckDto::STATUS_FAIL
             : HealthCheckDto::STATUS_OK;
 

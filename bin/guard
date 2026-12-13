@@ -1,0 +1,27 @@
+#!/bin/sh
+# Fails when a quality check is bypassed instead of fixed (AGENTS.md,
+# "Quality gates"): inline PHPStan ignores, ignoreErrors, a PHPStan baseline
+# or Deptrac skip_violations. PHP files in src/ and tests/ are searched as is;
+# in the PHPStan and Deptrac configs, # comments are stripped first.
+set -eu
+
+cd "$(dirname "$0")/.."
+
+pattern='@phpstan-ignore|ignoreErrors|skip_violations|phpstan-baseline'
+
+hits=$(
+    grep -rnE --include='*.php' "$pattern" src tests || true
+    for file in phpstan.dist.neon phpstan.neon deptrac.*.yaml; do
+        [ -f "$file" ] || continue
+        # A NEON or YAML comment starts at a # at line start or after whitespace.
+        sed -E 's/(^|[[:space:]])#.*$//' "$file" | grep -nE "$pattern" | sed "s|^|$file:|" || true
+    done
+)
+
+if [ -n "$hits" ]; then
+    echo "guard: check bypass found. Fix the code instead (AGENTS.md, Quality gates):" >&2
+    echo "$hits" >&2
+    exit 1
+fi
+
+echo "guard: OK"

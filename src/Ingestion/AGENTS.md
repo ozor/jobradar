@@ -9,9 +9,10 @@ and publishes `VacancyImported`. Its tables live in the `ingestion` schema.
 ## Spec first
 
 - Behavior, entities and the `VacancyImported` payload come from the
-  Ingestion spec in `specs/` (Module 2). It doesn't exist yet: until it does,
-  add no entities, no event fields beyond the vacancy ID, and no sources.
-  Stop and ask instead.
+  Ingestion spec in `specs/` (Module 2). It doesn't exist yet. Until it
+  does, stop and ask before adding an entity, an event field beyond the
+  vacancy ID, or a source. Only these three wait for the spec; other code in
+  the context follows the rules below without asking.
 - `VacancyImported` is published only for a new vacancy or a changed text.
   An unchanged vacancy publishes nothing, so it is not enriched again.
 - Open in the spec, don't decide in code: which fields `VacancyImported`

@@ -20,11 +20,20 @@ $finder = (new PhpCsFixer\Finder())
 
 return (new PhpCsFixer\Config())
     ->setParallelConfig(ParallelConfigFactory::detect())
-    ->setRiskyAllowed(true) // declare_strict_types is a risky rule
+    ->setRiskyAllowed(true) // declare_strict_types and native_*_invocation are risky
     ->setRules([
         '@PER-CS' => true,
         '@Symfony' => true,
         'declare_strict_types' => true,
+        'native_function_invocation' => [
+            'include' => ['@compiler_optimized'],
+            'scope' => 'namespaced',
+            'strict' => true,
+        ],
+        'native_constant_invocation' => [
+            'scope' => 'namespaced',
+            'strict' => false,
+        ],
     ])
     ->setFinder($finder)
 ;

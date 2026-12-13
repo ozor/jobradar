@@ -4,7 +4,7 @@ CONSOLE  := $(PHP) bin/console
 COMPOSER := $(PHP) composer
 ARGS     ?=
 
-.PHONY: up install check test test-db cs cs-fix stan deptrac rector rector-fix
+.PHONY: up install check guard test test-db cs cs-fix stan deptrac rector rector-fix
 
 up:
 	$(DC) up -d --wait
@@ -15,7 +15,11 @@ install:
 
 # Quality gate: must pass before every PR. Prerequisites run left to right
 # (cheapest first) and stop at the first failure.
-check: cs stan deptrac test
+check: guard cs stan deptrac test
+
+# Fails on @phpstan-ignore, ignoreErrors, skip_violations or a PHPStan baseline.
+guard:
+	sh bin/guard
 
 test: test-db
 	$(PHP) vendor/bin/phpunit --no-progress $(ARGS)
