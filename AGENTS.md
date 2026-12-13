@@ -44,8 +44,6 @@ Everything runs in Docker. Never use a local PHP binary, the Symfony CLI or
   included. Doctrine mapping lives in Infrastructure.
 - `src/Kernel.php`, `src/Schedule.php`, `src/Shared/Infrastructure` and
   `src/Shared/UI` are platform code. Contexts must not depend on them.
-- `src/Controller`, `src/Entity`, `src/Repository` and the Doctrine mapping
-  of `src/Entity` are skeleton leftovers. Put nothing there.
 - Each context owns one PostgreSQL schema. No queries and no foreign keys
   across schemas; refer to another context's data by ID.
 
