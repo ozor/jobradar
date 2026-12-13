@@ -1,5 +1,5 @@
-# strict-rules, symfony and doctrine extensions are included automatically
-# by phpstan/extension-installer. No baseline, no inline ignores: fix the code.
+# strict-rules, deprecation-rules, symfony and doctrine extensions are included
+# automatically by phpstan/extension-installer. No baseline, no inline ignores: fix the code.
 parameters:
     level: max
     paths:

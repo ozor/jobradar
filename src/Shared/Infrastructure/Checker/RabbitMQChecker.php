@@ -22,7 +22,7 @@ readonly class RabbitMQChecker
         try {
             $parts = parse_url($this->rabbitDsn);
 
-            if (!is_array($parts) || !isset($parts['host'])) {
+            if (!\is_array($parts) || !isset($parts['host'])) {
                 throw new \InvalidArgumentException('Invalid RabbitMQ DSN');
             }
 

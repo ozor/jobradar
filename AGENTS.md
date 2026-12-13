@@ -51,8 +51,6 @@ Everything runs in Docker. Never use a local PHP binary, the Symfony CLI or
 
 ## Conventions the tools don't check yet
 
-- Global functions and constants are fully qualified: `\sprintf()`,
-  `\count()`, `\JSON_THROW_ON_ERROR`.
 - Value objects and DTOs are `final readonly` with constructor promotion.
   Existing classes in `src/Shared` are not final yet; don't copy that.
 - Money and salaries: `Brick\Money\Money` for amounts with a currency,
