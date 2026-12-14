@@ -2,7 +2,7 @@
 
 JobRadar is a modular monolith on Symfony 8.1. Four bounded contexts form a pipeline: they import vacancies from public job board APIs, extract structured attributes with an LLM, score vacancies against a candidate profile and deliver the results.
 
-> **Current state (Module 1):** the Docker stack, the quality gates (`make check`, CI) and `GET /health` exist. The context directories are still empty: everything below is the target design that features are built against.
+> **Current state (start of Module 2):** the Docker stack, the quality gates (`make check`, CI) and `GET /health` exist. The context directories are still empty: everything below is the target design that features are built against.
 
 ## Bounded contexts
 
@@ -47,7 +47,7 @@ Each context is `src/<Context>/{Domain,Application,Infrastructure,UI}`; tests mi
 | Infrastructure | Doctrine mapping and repositories, HTTP clients, LLM adapters | Domain, Application, framework |
 | UI | Controllers, console commands, MCP tools | Application, framework |
 
-Because Domain has no Doctrine attributes, the ORM mapping lives in Infrastructure. Today Deptrac enforces only the Domain rule (`deptrac.domain.yaml`); the full layer rules are planned for Module 1.
+Because Domain has no Doctrine attributes, the ORM mapping lives in Infrastructure. Today Deptrac enforces the Domain rule for every context and for `src/Shared/Kernel` (`deptrac.domain.yaml`); the full layer rules wait for an open question below.
 
 ## Key technologies
 
@@ -70,6 +70,7 @@ Not decided yet. If a task depends on one of these, stop and ask instead of choo
 | --- | --- | --- |
 | Event payloads: which vacancy fields each event carries, including what Delivery needs for its read model | Each context's spec; `VacancyImported` in the Ingestion spec (Module 2) | Events carry the vacancy ID plus only the fields named in the spec |
 | Doctrine mapping format for framework-free entities: XML or PHP mapping in Infrastructure | Plan of the first entity (Module 2) | No mapping in Domain; no entities without a spec |
+| Full layer rules in Deptrac: Application may depend only on Domain, but message handlers are registered with `#[AsMessageHandler]` (AGENTS.md) | Plan of the first message handler (Module 2) | Deptrac checks only Domain and `src/Shared/Kernel` |
 | Transactional outbox for "write to DB and publish event" | Module 7 | Handlers are idempotent; losing an event on a crash between commit and publish is an accepted risk |
 | Embedding model and vector dimension | Phase D, before the first embedding | No `vector(N)` columns |
 | Candidate profile format | Phase C, Matching spec | Do not model the profile ahead of the spec |
