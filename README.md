@@ -60,6 +60,7 @@ The app is served on http://localhost:28080 (`NGINX_PORT` in `.env`); `GET /heal
 | `CLAUDE.md` | Claude Code specifics; imports `AGENTS.md`|
 | `.github/copilot-instructions.md` | Copilot: pointer to `AGENTS.md` plus key rules for code review |
 | `.claude/settings.json` | Claude Code permissions: allowed commands, denied secrets and `git push` |
+| `.specify/`, `.claude/skills/speckit-*` | [Spec Kit](https://github.com/github/spec-kit): the project constitution, templates and the `/speckit-*` skills for Claude Code |
 | `specs/` | Feature specifications, implementation plans, task lists  |
 | `docs/adr/` | Architecture Decision Records |
 
