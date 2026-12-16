@@ -11,6 +11,8 @@ RabbitMQ via Symfony Messenger.
 - Open questions in `docs/architecture.md` are not decided. If a task depends
   on one, stop and ask instead of choosing.
 - Before changing a context, read its `src/<Context>/AGENTS.md` if any.
+- Features: `specs/<NNN-name>/` holds each feature's spec, plan and tasks;
+  `.specify/memory/constitution.md` holds the principles they are checked against.
 
 ## Commands
 
@@ -19,8 +21,8 @@ Everything runs in Docker. Never use a local PHP binary, the Symfony CLI or
 
 - `make up`: start the stack and install Composer dependencies.
 - `make install`: after pulling a changed `composer.lock`.
-- `make check`: `cs`, `stan`, `deptrac`, `test` in that order; stops at the
-  first failure. Must be green before you report a task as done.
+- `make check`: `guard`, `cs`, `stan`, `deptrac`, `test` in that order; stops
+  at the first failure. Must be green before you report a task as done.
 - `make test ARGS="--filter HealthControllerTest"` or
   `make test ARGS="--testsuite Unit"`: a subset of tests.
 - `make cs-fix`: fix code style. Don't format by hand.
