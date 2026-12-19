@@ -8,7 +8,7 @@ JobRadar is a modular monolith on Symfony 8.1. Four bounded contexts form a pipe
 
 | Context | Responsibility | Owns (PostgreSQL schema) | Publishes | Consumes |
 | --- | --- | --- | --- | --- |
-| Ingestion | Source adapters, raw responses, normalized vacancies, deduplication, import schedule | `ingestion`: Source, RawVacancy, Vacancy | `VacancyImported` | — |
+| Ingestion | Source adapters, raw responses, normalized vacancies, deduplication, import schedule | `ingestion`: RawVacancy, Vacancy (sources are configuration) | `VacancyImported` | — |
 | Enrichment | LLM attribute extraction, embeddings | `enrichment`: VacancyAttributes, VacancyEmbedding | `VacancyEnriched` | `VacancyImported` |
 | Matching | Candidate profile, hard filters, 0–100 score, match explanation | `matching`: CandidateProfile, Match | `VacancyMatched` | `VacancyEnriched` |
 | Delivery | REST API, candidate feedback, daily digest, MCP server | `delivery`: Feedback, Digest, read model for the API | — | `VacancyMatched` |
@@ -29,6 +29,8 @@ flowchart LR
 ```
 
 Import runs on a schedule. Each context reacts to the previous context's event and knows nothing about its internals. A message carries the vacancy ID and the data its consumer needs, so no context reads another context's tables. A profile change triggers rescoring inside Matching.
+
+The fields of `VacancyImported` are listed in the Ingestion spec: [specs/001-ingestion/spec.md](../specs/001-ingestion/spec.md), FR-018.
 
 ## Boundaries
 
@@ -59,6 +61,7 @@ Because Domain has no Doctrine attributes, the ORM mapping lives in Infrastructu
 | PHP runtime | `php:8.4-fpm` on Debian trixie, patch version pinned | [ADR 0005](adr/0005-debian-php-image.md) |
 | Local networking | Published ports bound to `127.0.0.1` | [ADR 0006](adr/0006-localhost-ports.md) |
 | Architecture checks | Deptrac with two configs: contexts and layers | [ADR 0007](adr/0007-two-deptrac-configs.md) |
+| First job source | Arbeitnow; Remotive next | [ADR 0008](adr/0008-arbeitnow-first-source.md) |
 | Cache, rate limits, locks | Redis via Symfony Cache, RateLimiter, Lock | — |
 | LLM and embeddings | Symfony AI Platform; the provider (Anthropic, OpenAI, Ollama) is configuration | Phase D |
 
@@ -68,7 +71,7 @@ Not decided yet. If a task depends on one of these, stop and ask instead of choo
 
 | Question | Decide in | Until then |
 | --- | --- | --- |
-| Event payloads: which vacancy fields each event carries, including what Delivery needs for its read model | Each context's spec; `VacancyImported` in the Ingestion spec (Module 2) | Events carry the vacancy ID plus only the fields named in the spec |
+| Event payloads: which vacancy fields `VacancyEnriched` and `VacancyMatched` carry, including what Delivery needs for its read model | The Enrichment and Matching specs | Events carry the vacancy ID plus only the fields named in the spec |
 | Doctrine mapping format for framework-free entities: XML or PHP mapping in Infrastructure | Plan of the first entity (Module 2) | No mapping in Domain; no entities without a spec |
 | Full layer rules in Deptrac: Application may depend only on Domain, but message handlers are registered with `#[AsMessageHandler]` (AGENTS.md) | Plan of the first message handler (Module 2) | Deptrac checks only Domain and `src/Shared/Kernel` |
 | Transactional outbox for "write to DB and publish event" | Module 7 | Handlers are idempotent; losing an event on a crash between commit and publish is an accepted risk |
